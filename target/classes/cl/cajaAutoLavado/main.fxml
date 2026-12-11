@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.cajaAutoLavado.controller.MainController"
+            styleClass="app-root">
+    <center>
+        <StackPane>
+            <children>
+                <VBox spacing="14.0" styleClass="crud-view">
+                    <padding>
+                        <Insets top="22.0" right="28.0" bottom="18.0" left="28.0"/>
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="14.0">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Caja Auto Lavado" styleClass="eyebrow"/>
+                            <Label text="Administración de lavados" styleClass="page-title"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Contenido: formulario a la izquierda, tabla a la derecha -->
+                    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+
+                        <!-- IZQUIERDA: formulario (con scroll por si la ventana es baja) -->
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                                    minWidth="360.0" prefWidth="380.0" maxWidth="400.0"
+                                    styleClass="sidebar-scroll">
+                            <content>
+                                <VBox spacing="12.0" styleClass="form-card">
+                                    <Label text="Datos del servicio" styleClass="section-title"/>
+
+                                    <GridPane hgap="10.0" vgap="10.0">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="115.0"/>
+                                            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0"/>
+                                        </columnConstraints>
+                                        <children>
+                                            <Label text="RUT cliente" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                            <TextField fx:id="rutClienteField"
+                                                       promptText="RUT de cliente registrado"
+                                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                            <Label text="Nombre cliente" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                            <TextField fx:id="clienteNombreField" promptText="Nombre y apellido"
+                                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                            <Label text="Teléfono (opcional)" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                            <TextField fx:id="clienteTelefonoField" promptText="Opcional"
+                                                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                                            <Label text="Fecha de ingreso" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                            <DatePicker fx:id="fechaIngresoPicker" maxWidth="Infinity"
+                                                        GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                            <Label text="Patente" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                            <TextField fx:id="patenteField" promptText="ABC123"
+                                                       GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                                            <Label text="Tipo de vehículo" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                                            <TextField fx:id="tipoVehiculoField" promptText="Automóvil"
+                                                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                                            <Label text="Servicio" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                                            <ComboBox fx:id="tipoLavadoCombo" maxWidth="Infinity"
+                                                      GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                                        </children>
+                                    </GridPane>
+
+                                    <!-- Campos según el servicio (siguen siendo HBox para no romper el controlador) -->
+                                    <HBox fx:id="basicoFields">
+                                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                                <Label text="Pasadas extra (máx. 3)" minWidth="115.0"/>
+                                                <Spinner fx:id="pasadasAguaSpinner"
+                                                         maxWidth="Infinity"
+                                                         HBox.hgrow="ALWAYS"/>
+                                            </HBox>
+                                            <CheckBox fx:id="aspiradoCheck" text="Incluye aspirado"/>
+                                        </VBox>
+                                    </HBox>
+
+                                    <HBox fx:id="medioFields">
+                                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                                <Label text="Tipo de cera" minWidth="115.0"/>
+                                                <ComboBox fx:id="tipoCeraCombo" maxWidth="Infinity"
+                                                          HBox.hgrow="ALWAYS"/>
+                                            </HBox>
+                                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                                <Label text="Alfombras (máx. 3)" minWidth="115.0"/>
+                                                <Spinner fx:id="cantidadAlfombrasSpinner"
+                                                         maxWidth="Infinity"
+                                                         HBox.hgrow="ALWAYS"/>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+
+                                    <HBox fx:id="premiumFields">
+                                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                                <Label text="Nivel de pulido (máx. 3)" minWidth="115.0"/>
+                                                <Spinner fx:id="nivelPulidoSpinner"
+                                                         maxWidth="Infinity"
+                                                         HBox.hgrow="ALWAYS"/>
+                                            </HBox>
+                                            <CheckBox fx:id="lavadoMotorCheck" text="Incluye lavado de motor"/>
+                                        </VBox>
+                                    </HBox>
+
+                                    <Label fx:id="totalEstimadoLabel"
+                                           text="Total estimado"
+                                           styleClass="total-label"/>
+
+                                    <HBox spacing="9.0">
+                                        <Button text="Guardar / actualizar"
+                                                onAction="#guardarLavado"
+                                                styleClass="button-primary"
+                                                maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                                        <Button text="Limpiar" onAction="#limpiarFormulario"
+                                                styleClass="button-secondary"/>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+
+                        <!-- DERECHA: tabla -->
+                        <VBox spacing="10.0" styleClass="form-card" HBox.hgrow="ALWAYS">
+                            <HBox spacing="9.0" alignment="CENTER_LEFT">
+                                <VBox spacing="2.0">
+                                    <Label text="Lavados registrados" styleClass="section-title"/>
+                                    <Label text="Selecciona una fila para editarla" styleClass="helper-text"/>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Recargar" onAction="#cargarLavados"
+                                        styleClass="button-secondary"/>
+                                <Button text="Eliminar seleccionado"
+                                        onAction="#eliminarLavado"
+                                        styleClass="button-danger"/>
+                            </HBox>
+
+                            <TableView fx:id="lavadosTable" VBox.vgrow="ALWAYS"
+                                       styleClass="lavados-table">
+                                <columns>
+                                    <TableColumn fx:id="codigoColumn" text="Código" prefWidth="90.0"/>
+                                    <TableColumn fx:id="nombreClienteColumn" text="Cliente" prefWidth="140.0"/>
+                                    <TableColumn fx:id="rutColumn" text="RUT cliente" prefWidth="120.0"/>
+                                    <TableColumn fx:id="patenteColumn" text="Patente" prefWidth="85.0"/>
+                                    <TableColumn fx:id="vehiculoColumn" text="Vehículo" prefWidth="110.0"/>
+                                    <TableColumn fx:id="tipoColumn" text="Servicio" prefWidth="90.0"/>
+                                    <TableColumn fx:id="detalleColumn" text="Detalle del servicio" prefWidth="300.0"/>
+                                    <TableColumn fx:id="fechaColumn" text="Fecha" prefWidth="100.0"/>
+                                    <TableColumn fx:id="costoColumn" text="Precio final" prefWidth="100.0"/>
+                                </columns>
+                            </TableView>
+
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </children>
+        </StackPane>
+    </center>
+    <bottom>
+        <Label fx:id="estadoLabel"
+               text="Selecciona un lavado para editarlo."
+               wrapText="true"
+               maxWidth="Infinity"
+               styleClass="status-label"
+               BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="9.0" right="28.0" bottom="12.0" left="28.0"/>
+            </padding>
+        </Label>
+    </bottom>
+</BorderPane>
